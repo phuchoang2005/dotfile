@@ -1,0 +1,17 @@
+# LazyVim / plugin scratch
+tt.*
+.tests
+doc/tags
+debug
+.repro
+foo.*
+*.log
+data
+
+# OS
+.DS_Store
+
+# Editor / local overrides
+*.swp
+*.swo
+.luarc.json

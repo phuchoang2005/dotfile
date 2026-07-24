@@ -1,0 +1,53 @@
+[general]
+import=[
+"/Users/phuchoang/.config/alacritty/themes/alacritty-theme/themes/solarized_dark.toml"
+]
+
+[window]
+padding = { x = 12, y = 12 } # Tạo khoảng cách lề cho đẹp
+opacity = 0.7               # Độ mờ nền (tùy thích, 1.0 là đặc)
+blur = true
+decorations = "Buttonless"
+option_as_alt = "Both"
+
+[scrolling]
+history = 10000
+# multiplier = 3
+
+[[mouse.bindings]]
+mouse = "WheelUp"
+action = "None"
+
+[[mouse.bindings]]
+mouse = "WheelDown"
+action = "None"
+
+[font]
+# size = 19.0 # Cỡ chữ
+# normal.family  = "JetBrainsMono Nerd Font"
+
+# normal = { family = "JetBrainsMono Nerd Font", style = "Light" }
+# bold = { family = "JetBrainsMono Nerd Font", style = "Light" }
+# italic = { family = "JetBrainsMono Nerd Font", style = "Light" }
+# bold_italic = { family = "JetBrainsMono Nerd Font", style = "Light" }
+
+normal = { family = "Iosevka Nerd Font Mono", style = "Light" }
+bold = { family = "Iosevka Nerd Font Mono", style = "Light" }
+italic = { family = "Iosevka Nerd Font Mono", style = "Light" }
+bold_italic = { family = "Iosevka Nerd Font Mono", style = "Light" }
+
+# normal = { family = "MesloLGS Nerd Font", style = "Regular" }
+# bold = { family = "MesloLGS Nerd Font", style = "Bold" }
+# italic = { family = "MesloLGS Nerd Font", style = "Italic" }
+# bold_italic = { family = "MesloLGS Nerd Font", style = "Bold Italic" }
+
+size = 17.5
+
+# Điều chỉnh khoảng cách ký tự và khoảng cách dòng cho thoáng, dễ nhìn
+[font.offset]
+x = 0
+y = 2  # Tăng nhẹ y để các dòng code có khoảng thở, không bị dính vào nhau khi chữ nhỏ
+
+[env]
+TERM = "xterm-256color"
+
