@@ -57,15 +57,38 @@ local project_name = vim.fs.basename(root_dir)
 local workspace_id = project_name .. "-" .. vim.fn.sha256(root_dir):sub(1, 12)
 local workspace_dir = vim.fn.stdpath("data") .. "/jdtls-workspace/" .. workspace_id
 
+-- Lombok phai chay nhu Java agent trong process cua JDTLS; chi them argument
+-- khi Mason da cai jdtls (va lombok.jar di kem) de system jdtls van hoat dong.
+local lombok_jar = vim.fn.stdpath("data") .. "/mason/packages/jdtls/lombok.jar"
+local cmd = { jdtls_cmd }
+if vim.fn.filereadable(lombok_jar) == 1 then
+  table.insert(cmd, "--jvm-arg=-javaagent:" .. lombok_jar)
+end
+table.insert(cmd, "-data")
+table.insert(cmd, workspace_dir)
+
+-- telescope-file-browser sends workspace/willRenameFiles before it renames a
+-- file or directory. Advertising these capabilities makes JDTLS return the
+-- workspace edit that updates Java package declarations, imports, and usages.
+-- A directory rename therefore refactors a Java package as well as its files.
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.workspace.fileOperations = vim.tbl_extend("force", capabilities.workspace.fileOperations or {}, {
+  didRename = true,
+  willRename = true,
+})
+
 require("jdtls").start_or_attach({
-  cmd = { jdtls_cmd, "-data", workspace_dir },
+  cmd = cmd,
   root_dir = root_dir,
+  capabilities = capabilities,
 
   settings = {
     java = {
       configuration = {
-        -- Tự đồng bộ classpath khi build.gradle(.kts) thay đổi.
-        updateBuildConfiguration = "automatic",
+        -- Giữ lại classpath đã được JDTLS lưu trong workspace. Không kích hoạt
+        -- Gradle re-import mỗi lần mở project hoặc khi build script thay đổi.
+        -- Dùng :JdtUpdateConfig khi chủ động muốn đồng bộ lại.
+        updateBuildConfiguration = "disabled",
 
         -- Sửa path này đúng với máy của bạn
         runtimes = {
@@ -83,7 +106,18 @@ require("jdtls").start_or_attach({
           wrapper = {
             enabled = true,
           },
+          -- Chỉ resolve dependency từ GRADLE_USER_HOME (mặc định ~/.gradle).
+          -- Không tải dependency/distribution từ mạng trong lúc import.
+          offline = {
+            enabled = true,
+          },
         },
+      },
+
+      -- Không Eclipse-build lại toàn bộ Java workspace khi JDTLS khởi động.
+      -- Diagnostics vẫn được cập nhật khi file đang mở thay đổi.
+      autobuild = {
+        enabled = false,
       },
 
       maven = {
