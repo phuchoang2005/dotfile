@@ -6,6 +6,7 @@ background-blur-radius = 20
 background = #031219
 
 font-family = "PlemolJP Console NF"
+font-style = Italic
 font-size=18
 
 cursor-style = block
@@ -14,6 +15,7 @@ cursor-style-blink = true
 keybind = clear
 keybind = cmd+c=copy_to_clipboard
 keybind = cmd+v=paste_from_clipboard
+keybind = cmd+shift+r=reload_config
 
 macos-option-as-alt = left
 quit-after-last-window-closed = true
