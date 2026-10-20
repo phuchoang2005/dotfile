@@ -6,6 +6,10 @@ return {
       "MunifTanjim/nui.nvim",
       "rcarriga/nvim-notify",
     },
+    keys = {
+      { "<leader>snh", "<cmd>Noice history<cr>", desc = "Noice History" },
+      { "<leader>snt", "<cmd>Noice telescope<cr>", desc = "Noice Picker (Telescope)" },
+    },
 
     opts = function(_, opts)
       opts.routes = opts.routes or {}

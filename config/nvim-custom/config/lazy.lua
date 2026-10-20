@@ -19,29 +19,30 @@ vim.opt.rtp:prepend(lazypath)
 -- loading lazy.nvim so that mappings are correct.
 -- This is also a good place to setup other settings (vim.opt)
 vim.g.mapleader = " "
-vim.opt.relativenumber=true
+vim.opt.relativenumber = true
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = {
     { import = "v1.plugins.colorscheme" },
 
-        { import = "v1.plugins.editor" },
-        { import = "v1.plugins.ui" },
+    { import = "v1.plugins.editor" },
+    { import = "v1.plugins.ui" },
 
-        {import = "v1.plugins.treesitter"},
-        {import = "v1.plugins.lsp"},
+    { import = "v1.plugins.treesitter" },
+    { import = "v1.plugins.lsp" },
 
+    { import = "v1.plugins.extras.formatting.prettier" },
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "solarized-osaka" } },
-  -- automatically check for plugin updates
-checker = { enabled = true },
+  -- Check for updates only when requested with :Lazy check.
+  checker = { enabled = false },
 
-performance = {
+  performance = {
     rtp = {
-        -- disable some rtp plugins
-        disabled_plugins = {
+      -- disable some rtp plugins
+      disabled_plugins = {
         "gzip",
         -- "matchit",
         -- "matchparen",
@@ -50,7 +51,7 @@ performance = {
         "tohtml",
         "tutor",
         "zipPlugin",
-        },
+      },
     },
-    },
+  },
 })
