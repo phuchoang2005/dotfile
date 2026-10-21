@@ -23,6 +23,9 @@ return {
           -- Use Telescope for LSP navigation.
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client then
+            if client:supports_method("textDocument/hover") then
+              vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf, desc = "Hover" })
+            end
             local mappings = {
               { "gd", "textDocument/definition", "lsp_definitions", "Goto Definition" },
               { "gr", "textDocument/references", "lsp_references", "References" },

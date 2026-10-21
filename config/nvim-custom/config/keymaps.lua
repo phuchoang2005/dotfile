@@ -20,8 +20,3 @@ end, { desc = "Delete other buffers" })
 vim.keymap.set("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy" })
 
 vim.keymap.set("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
-
-vim.keymap.set("n", "<leader>gg", function()
-  vim.cmd.terminal("lazygit")
-  vim.cmd.startinsert()
-end, { desc = "Open lazygit" })

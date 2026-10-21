@@ -1,4 +1,3 @@
-
 return {
   {
     "mfussenegger/nvim-jdtls",
@@ -31,13 +30,12 @@ return {
           upward = true,
         })[1]
 
-        local root_dir = settings_file
-            and vim.fs.dirname(settings_file)
+        local root_dir = settings_file and vim.fs.dirname(settings_file)
           or vim.fs.root(file, {
-            "pom.xml",
+       	    "pom.xml",
             "build.gradle",
             "build.gradle.kts",
-            ".git",
+       	    ".git",
           })
 
         if not root_dir then
@@ -45,9 +43,7 @@ return {
         end
 
         -- Isolated workspace per checkout
-        local project_name = vim.fs.basename(root_dir)
-          .. "-"
-          .. vim.fn.sha256(root_dir):sub(1, 12)
+        local project_name = vim.fs.basename(root_dir) .. "-" .. vim.fn.sha256(root_dir):sub(1, 12)
 
         local workspace_dir = data .. "/jdtls-workspace/" .. project_name
 
