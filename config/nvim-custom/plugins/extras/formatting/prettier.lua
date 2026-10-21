@@ -17,6 +17,14 @@ return {
         ktlint = {
           args = { "--format", "--stdin", "--stdin-path=$FILENAME", "--log-level=none" },
         },
+        prettier = {
+          prepend_args = {
+            "--tab-width",
+            "2",
+            "--use-tabs",
+            "false",
+          },
+        },
       },
       format_on_save = function(bufnr)
         return {
